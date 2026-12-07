@@ -17,4 +17,3 @@ just deploy   # build, copy dist/ to ../huqooq-pages, commit and push gh-pages
 - `src/site.ts` — email, GSMF details (add the registration number here) and links.
 - `src/components/KoelDefs.astro` — the koel, its props and the logo, as SVG symbols.
 - `public/logo.svg`, `public/favicon.svg` — standalone logo files.
-- `design/` — design explorations that led to the current look.
