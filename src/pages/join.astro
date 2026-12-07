@@ -6,41 +6,41 @@ import { joinMailto, site } from '../site';
 const roles = [
   {
     who: 'Engineers and data people',
-    what: 'Research tools, data analysis, auditing apps that exploit their users.',
+    what: 'Build research tools, analyse data and examine apps that exploit their users.',
   },
   {
     who: 'Doctors and medical students',
-    what: 'Mentoring scholarship students, explaining patients’ rights.',
+    what: 'Mentor scholarship students or help explain patient rights.',
   },
   {
     who: 'Lawyers and law students',
-    what: 'RTI applications and appeals, reading regulations, legal grounding for our research.',
+    what: 'Help with RTI applications and appeals, interpret regulations, and advise our research.',
   },
   {
     who: 'Chartered accountants',
-    what: 'Following the money in fraud and hidden charges, keeping our own accounts transparent.',
+    what: 'Trace hidden charges and financial misconduct, and help keep our own accounts clear.',
   },
   {
     who: 'Writers, researchers, teachers',
-    what: 'Notes, field research, and making all of this readable.',
+    what: 'Write essays, conduct field research and make complex issues clear.',
   },
   {
     who: 'Anyone else',
-    what: 'If the idea speaks to you, there is something for you to do. Tell us what you’re good at.',
+    what: 'There are many ways to contribute. Tell us what you know and what you would like to do.',
   },
 ];
 ---
 
-<Base title="Join" description="Huqooq is at the very beginning. Help build it from the start.">
+<Base title="Join" description="Bring your skills and help shape The Huqooq Project.">
   <section class="top band">
     <div class="text inner">
       <span class="label">Join</span>
       <h1 class="display">Help build it from the start.</h1>
-      <span class="sign" lang="hi">शुरू से साथ चलिए</span>
+      <span class="sign" lang="hi">शुरुआत से साथ जुड़ें</span>
       <p class="lede">
-        Huqooq is at the very beginning, and the people who join first will shape what it becomes.
-        We're not asking for money. We're asking for some of the skill you've spent years learning,
-        a few hours at a time.
+        Huqooq is just getting started. We're looking for people who can share their skills and a
+        little time to help shape the work. We aren't asking for donations; we're inviting people to
+        contribute what they know, a few hours at a time.
       </p>
     </div>
     <div class="art"><Koel pose="petitioning" /></div>
@@ -48,7 +48,7 @@ const roles = [
 
   <section class="band">
     <div class="block-head">
-      <h2>Who we're looking for<span class="sign" lang="hi">कौन</span></h2>
+      <h2>Ways to contribute<span class="sign" lang="hi">आप कैसे जुड़ सकते हैं</span></h2>
     </div>
     <ol class="roles">
       {roles.map((r, i) => (
@@ -64,8 +64,8 @@ const roles = [
   <section class="how band inner">
     <h2 class="display">How to join</h2>
     <p>
-      Write to us at <a href={`mailto:${site.email}`}>{site.email}</a> with your name, what you do,
-      and why Huqooq, in a line. We read everything and reply personally.
+      Email <a href={`mailto:${site.email}`}>{site.email}</a> with your name, what you do and how
+      you'd like to contribute. We'll read your message and get back to you.
     </p>
     <a class="btn" href={joinMailto}>Write to us</a>
   </section>

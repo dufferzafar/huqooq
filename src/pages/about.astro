@@ -8,21 +8,21 @@ const wings = [
     pose: 'petitioning',
     name: 'Sahayata',
     hi: 'सहायता',
-    text: 'Direct help. Scholarships first, and later help with applications, RTIs and complaints.',
+    text: 'Practical support, beginning with scholarships and later extending to applications, RTIs and complaints.',
     now: true,
   },
   {
     pose: 'investigating',
-    name: 'Labs',
-    hi: 'लैब्स',
-    text: 'Research and tools. Studying the systems that exploit people, starting with predatory lending apps.',
+    name: 'Shodh',
+    hi: 'शोध',
+    text: 'Research and tools to examine systems that harm people, starting with predatory lending apps.',
     now: true,
   },
   {
     pose: 'evidence',
-    name: 'Policy',
+    name: 'Neeti',
     hi: 'नीति',
-    text: 'Reform. Turning what Sahayata sees and Labs proves into proposals for the people who make the rules.',
+    text: 'Proposals for institutional change, informed by cases Sahayata encounters and evidence Shodh gathers.',
     now: false,
   },
 ] as const;
@@ -30,11 +30,11 @@ const wings = [
 
 <Base
   title="About"
-  description="What The Huqooq Project is, how it works, and why it's called Huqooq."
+  description="What The Huqooq Project does, how it works, and what Huqooq means."
 >
   <section class="intro band inner">
     <span class="label">About</span>
-    <h1 class="display">Not charity. What's owed.</h1>
+    <h1 class="display">A right isn't charity.</h1>
     <p class="lede">
       Huqooq (<span lang="hi">हुक़ूक़</span> · <span lang="ur" class="urdu">حقوق</span>)
       <!-- an arabic word meaning... -->
@@ -48,7 +48,25 @@ const wings = [
 
   <section class="band">
     <div class="block-head">
-      <h2>Part of GSMF<span class="sign" lang="hi">परिवार</span></h2>
+      <h2>Where it began<span class="sign" lang="hi">शुरुआत</span></h2>
+    </div>
+    <div class="prose inner">
+      <p>
+        Huqooq was founded by <a href="https://www.linkedin.com/in/dufferzafar/">Shadab Zafar</a>,
+        after a problem at a government hospital led him to seek answers through RTI. The government
+        application fee was ₹10; the online service he used charged ₹700. That contrast prompted a
+        practical question: why should exercising a right be so difficult—or costly? The first idea
+        was to make RTI easier to use. The project has since grown to include direct support,
+        research and policy work. Read {' '}
+        <a href="https://dufferzafar.com/2025/huqooq/">Shadab's original post about Huqooq</a> for
+        the full story.
+      </p>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="block-head">
+      <h2>Part of GSMF<span class="sign" lang="hi">जीएसएमएफ़ की पहल</span></h2>
     </div>
     <div class="prose inner">
       <p>
@@ -64,7 +82,7 @@ const wings = [
 
   <section class="band">
     <div class="block-head">
-      <h2>How we work<span class="sign" lang="hi">तरीक़ा</span></h2>
+      <h2>How we work<span class="sign" lang="hi">हमारा तरीक़ा</span></h2>
     </div>
     <div class="wings">
       {wings.map((w) => (
@@ -83,23 +101,7 @@ const wings = [
         </div>
       ))}
     </div>
-    <p class="loop inner">
-      The three feed each other: individual cases reveal patterns, research shows why they happen,
-      and reform stops them happening to the next person.
-    </p>
   </section>
-
-  <!--
-  <section class="band">
-    <div class="block-head"><h2>What we hold ourselves to<span class="sign" lang="hi">उसूल</span></h2></div>
-    <ul class="rules inner">
-      <li><b>No claims bigger than the work.</b> No invented numbers, no team we don't have. Every figure links to its source.</li>
-      <li><b>Dignity first.</b> We don't use people's hardship as marketing. You won't find photos of beneficiaries here.</li>
-      <li><b>Open by default.</b> Methods, code, data and findings are published, including what didn't work, except where privacy demands otherwise.</li>
-      <li><b>Evidence over good intentions.</b> We measure whether people actually got what they were owed, not how much we spent.</li>
-    </ul>
-  </section>
--->
 
   <section class="band">
     <div class="block-head">
@@ -107,9 +109,8 @@ const wings = [
     </div>
     <div class="koel inner">
       <p>
-        You hear a koel long before you see it, and it doesn't stop calling until it's heard. It
-        sits on the top line of <span lang="hi">हू</span>, the first letter of
-        <span lang="hi">हुक़ूक़</span>, and calls out.
+        The koel is often heard before it's seen. In our mark, one perches on the top stroke of
+        <span lang="hi">हू</span> and calls out as a reminder to pay attention to people's rights.
       </p>
       <svg class="mark" viewBox="8 14 192 322" aria-hidden="true"><use href="#mark" /></svg>
     </div>

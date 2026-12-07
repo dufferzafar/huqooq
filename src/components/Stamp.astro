@@ -8,10 +8,10 @@ interface Props {
 const { status, size = 'sm' } = Astro.props;
 
 const stamps: Record<Status, { hi: string; en: string }> = {
-  preparing: { hi: 'तैयारी', en: 'Preparing' },
+  preparing: { hi: 'तैयारी में', en: 'Preparing' },
   underway: { hi: 'जारी', en: 'Under way' },
-  done: { hi: 'पूरा', en: 'Done' },
-  paused: { hi: 'रुका', en: 'Paused' },
+  done: { hi: 'पूरा हुआ', en: 'Done' },
+  paused: { hi: 'स्थगित', en: 'Paused' },
 };
 const { hi, en } = stamps[status];
 ---

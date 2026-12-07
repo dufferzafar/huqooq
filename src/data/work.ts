@@ -2,7 +2,7 @@ export type Status = 'preparing' | 'underway' | 'done' | 'paused';
 
 export interface WorkEntry {
   title: string;
-  wing: 'Sahayata' | 'Labs' | 'Policy' | 'Notes';
+  wing: 'Sahayata' | 'Shodh' | 'Neeti' | 'Notes';
   summary: string;
   status: Status;
   href?: string;
@@ -14,21 +14,21 @@ export const work: WorkEntry[] = [
     title: 'Scholarship',
     wing: 'Sahayata',
     summary:
-      'Covering tuition, hostel and hidden costs of students at government colleges.',
+      'Helping students meet tuition, hostel and other costs that can keep them from studying.',
     status: 'preparing',
   },
   {
     title: 'Lending research',
-    wing: 'Labs',
+    wing: 'Shodh',
     summary:
-      'Studying how predatory loan apps trap and harass borrowers: dark patterns, data harvesting and abusive recovery.',
+      'Investigating predatory lending apps, including misleading design, misuse of personal data and abusive debt collection.',
     status: 'underway',
   },
   {
     title: 'Notes',
     wing: 'Notes',
     summary:
-      'Essays on justice, duty and dignity, drawing on every tradition and thinker that has something to teach us.',
+      'Essays exploring rights, justice and dignity through ideas, history and lived experience.',
     status: 'underway',
     href: '/notes',
   },

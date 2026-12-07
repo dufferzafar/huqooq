@@ -14,17 +14,17 @@ const { notes } = Astro.props;
     {notes.length === 0 ? (
       <div class="empty">
         <span class="label">Coming soon</span>
-        <p class="display">The first notes are being written.</p>
+        <p class="display">Our first essays are in progress.</p>
         <p>
-          Essays on justice, duty and dignity, from every tradition and thinker that has something
-          to teach us.
+          We'll write about rights, justice and dignity, drawing on the ideas and experiences that
+          help us understand them.
         </p>
       </div>
     ) : (
       notes.map(({ note, number }) => (
         <a class="note" href={`/notes/${note.id}`}>
           <span class="label">
-            Note {number} · {formatDate(note.data.date)}
+            Essay {number} · {formatDate(note.data.date)}
             {note.data.draft && ' · Draft'}
           </span>
           <h3>{note.data.title}</h3>

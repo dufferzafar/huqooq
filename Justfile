@@ -1,11 +1,11 @@
 dev:
-    pnpm dev --host 0.0.0.0
+    mise exec -- pnpm dev --host 0.0.0.0
 
 build:
-    pnpm build
+    mise exec -- pnpm build
 
 fmt:
-    pnpm format
+    mise exec -- pnpm format
 
 check:
-    pnpm check
+    mise exec -- pnpm check
