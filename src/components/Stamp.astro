@@ -1,0 +1,37 @@
+---
+import type { Status } from '../data/work';
+
+interface Props {
+  status: Status;
+  size?: 'sm' | 'md';
+}
+const { status, size = 'sm' } = Astro.props;
+
+const stamps: Record<Status, { hi: string; en: string }> = {
+  preparing: { hi: 'तैयारी', en: 'Preparing' },
+  underway: { hi: 'जारी', en: 'Under way' },
+  done: { hi: 'पूरा', en: 'Done' },
+  paused: { hi: 'रुका', en: 'Paused' },
+};
+const { hi, en } = stamps[status];
+---
+<span class:list={['stamp', size]}>
+  <span lang="hi">{hi}</span>
+  <small>{en}</small>
+</span>
+
+<style>
+  .stamp {
+    display: inline-block; text-align: center;
+    font-family: var(--f-sign); color: var(--accent-ink);
+    border: 3px solid var(--accent-ink); border-radius: 4px;
+    padding: 4px 18px 0; font-size: 30px; line-height: 1.2;
+    transform: rotate(-5deg);
+  }
+  .stamp small {
+    display: block; font-family: var(--f-mono); font-size: 10px; letter-spacing: .2em;
+    text-transform: uppercase; padding-bottom: 4px;
+  }
+  .stamp.sm { font-size: 20px; padding: 2px 12px 0; border-width: 2.5px; transform: rotate(-4deg); }
+  .stamp.sm small { font-size: 9px; }
+</style>

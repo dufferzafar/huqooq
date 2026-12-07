@@ -1,0 +1,32 @@
+---
+import { site } from '../site';
+---
+<footer>
+  <div class="cols inner">
+    <div>
+      <b class="display">Huqooq</b>
+      <p class="sign" lang="hi">तेरा हक़ तू ही रख</p>
+      <p>
+        The Huqooq Project is an initiative of the{' '}
+        <a href={site.gsmf.url}>{site.gsmf.name}</a>{site.gsmf.regNo && ` (Regd. No. ${site.gsmf.regNo})`}.
+      </p>
+    </div>
+    <div>
+      <span class="label">Contact</span>
+      <p><a href={`mailto:${site.email}`}>{site.email}</a></p>
+    </div>
+    <div>
+      <span class="label">Open source</span>
+      <p>This website is public on <a href={site.github}>GitHub</a>. So will be our code, data and methods.</p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  footer { background: var(--paper-2); }
+  .cols { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 32px; padding-top: 36px; padding-bottom: 40px; font-size: 15px; }
+  b { font-size: 28px; font-weight: 400; display: block; line-height: 1.1; }
+  .sign { font-size: 18px; margin: 4px 0 10px; }
+  p { margin: 6px 0; }
+  @media (max-width: 760px) { .cols { grid-template-columns: 1fr; gap: 20px; } }
+</style>

@@ -1,0 +1,75 @@
+---
+type Pose = 'calling' | 'reflecting' | 'petitioning' | 'investigating' | 'evidence';
+
+interface Props {
+  pose: Pose;
+  class?: string;
+  /** Draw the perch line under the koel (ignored for poses that stand on something). */
+  perch?: boolean;
+}
+
+const { pose, class: className, perch = true } = Astro.props;
+
+const labels: Record<Pose, string> = {
+  calling: 'A koel calling out',
+  reflecting: 'A koel perched on a stack of books',
+  petitioning: 'A koel carrying a petition in its beak',
+  investigating: 'A koel looking through a magnifying glass',
+  evidence: 'A koel perched on the tallest bar of a chart',
+};
+---
+<svg class={className} viewBox="0 0 260 200" role="img" aria-label={labels[pose]}>
+  {pose === 'calling' && (
+    <>
+      {perch && <rect class="s-ink" x="0" y="158" width="260" height="2.5" />}
+      <g transform="translate(10,0)">
+        <use href="#koel" width="200" height="200" />
+        <use href="#beak-open" width="200" height="200" />
+        <use href="#call" width="260" height="200" />
+      </g>
+    </>
+  )}
+  {pose === 'reflecting' && (
+    <>
+      <use href="#books" width="260" height="200" />
+      <g transform="translate(51,20) scale(.8)">
+        <use href="#koel" width="200" height="200" />
+        <use href="#beak-shut" width="200" height="200" />
+      </g>
+    </>
+  )}
+  {pose === 'petitioning' && (
+    <>
+      {perch && <rect class="s-ink" x="0" y="158" width="260" height="2.5" />}
+      <g transform="translate(-4,0)">
+        <use href="#koel" width="200" height="200" />
+        <use href="#beak-shut" width="200" height="200" />
+      </g>
+      <g transform="translate(186,44) rotate(14)"><use href="#letter" width="56" height="40" /></g>
+    </>
+  )}
+  {pose === 'investigating' && (
+    <>
+      {perch && <rect class="s-ink" x="0" y="158" width="260" height="2.5" />}
+      <g transform="translate(-6,0)">
+        <use href="#koel" width="200" height="200" />
+        <use href="#beak-shut" width="200" height="200" />
+      </g>
+      <circle class="s-glass" cx="206" cy="64" r="26" />
+      <path class="s-line" d="M222 84 L246 120" stroke-width="9" stroke-linecap="round" />
+    </>
+  )}
+  {pose === 'evidence' && (
+    <>
+      <rect class="s-ink" x="20" y="170" width="34" height="30" />
+      <rect class="s-rule" x="64" y="150" width="34" height="50" />
+      <rect class="s-rule" x="108" y="160" width="34" height="40" />
+      <rect class="s-acc" x="152" y="124" width="34" height="76" />
+      <g transform="translate(84,-4) scale(.8)">
+        <use href="#koel" width="200" height="200" />
+        <use href="#beak-open" width="200" height="200" />
+      </g>
+      <rect class="s-ink" x="0" y="198" width="260" height="2" />
+    </>
+  )}
+</svg>

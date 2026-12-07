@@ -1,0 +1,143 @@
+---
+import Base from '../layouts/Base.astro';
+import Koel from '../components/Koel.astro';
+import Stamp from '../components/Stamp.astro';
+import NoteList from '../components/NoteList.astro';
+import { work } from '../data/work';
+import { getNotes } from '../data/notes';
+import { joinMailto } from '../site';
+
+const notes = (await getNotes()).slice(0, 3);
+
+const beliefs = [
+  { en: 'Rights, not charity.', hi: 'हक़, ख़ैरात नहीं', text: "What people are owed isn't a favour. Our job is to make it reachable." },
+  { en: 'Skill is a way of giving.', hi: 'हुनर भी देना है', text: 'Professional knowledge, freely given, can reach further than money alone.' },
+  { en: 'Knowledge belongs in the open.', hi: 'इल्म सबका', text: "Our methods, code and findings will be public, including what didn't work." },
+];
+---
+<Base>
+  <section class="hero band">
+    <div class="hero-text inner">
+      <span class="sign slogan" lang="hi">तेरा हक़ तू ही रख</span>
+      <h1 class="display">
+        What's <span class="mis" data-t="yours"><span>yours</span></span> shouldn't need begging for.
+      </h1>
+      <p class="lede">
+        The Huqooq Project is a new initiative of the General Shah Nawaz Memorial Foundation. We help people claim
+        what they're owed: we support students, study the systems that exploit people, and publish everything we
+        learn. We're just getting started, and looking for people to build it with us.
+      </p>
+      <div class="btns">
+        <a class="btn" href="/join">Build it with us</a>
+        <a class="btn ghost" href="/notes">Read the notes</a>
+      </div>
+    </div>
+    <div class="hero-art"><Koel pose="calling" /></div>
+  </section>
+
+  <section class="beliefs band" aria-label="What we believe">
+    {beliefs.map((b, i) => (
+      <div class="belief">
+        <span class="label">{String(i + 1).padStart(2, '0')}</span>
+        <h2 class="display">{b.en}</h2>
+        <span class="sign" lang="hi">{b.hi}</span>
+        <p>{b.text}</p>
+      </div>
+    ))}
+  </section>
+
+  <section id="work" class="band">
+    <div class="block-head">
+      <h2>What we're working on<span class="sign" lang="hi">काम</span></h2>
+      <span class="label">Updated as it happens</span>
+    </div>
+    <ol class="entries">
+      {work.map((entry, i) => (
+        <li class="entry">
+          <span class="n">{String(i + 1).padStart(4, '0')}</span>
+          <div class="t">
+            {entry.href ? <a href={entry.href}><b>{entry.title}</b></a> : <b>{entry.title}</b>}
+            <span class="tag">{entry.wing}</span>
+          </div>
+          <p class="d">{entry.summary}</p>
+          <div class="s"><Stamp status={entry.status} /></div>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section class="band">
+    <div class="block-head">
+      <h2>Notes<span class="sign" lang="hi">ग़ौर</span></h2>
+      <a href="/notes">All notes →</a>
+    </div>
+    <NoteList notes={notes} />
+  </section>
+
+  <section class="join band">
+    <div class="join-text inner">
+      <span class="label">Join</span>
+      <h2 class="display">Help build it from the start.</h2>
+      <span class="sign" lang="hi">शुरू से साथ चलिए</span>
+      <p>
+        Huqooq is at the very beginning. If these ideas speak to you, whatever you do, write to us. Engineers, doctors,
+        lawyers, accountants, teachers, students, writers: there's work for everyone, and the people who join first will
+        shape what it becomes.
+      </p>
+      <div class="btns">
+        <a class="btn" href={joinMailto}>Write to us</a>
+        <a class="btn ghost" href="/join">How joining works</a>
+      </div>
+    </div>
+    <div class="join-art"><Koel pose="petitioning" /></div>
+  </section>
+</Base>
+
+<style>
+  .hero { display: grid; grid-template-columns: 1.35fr 1fr; }
+  .hero-text { padding-top: clamp(40px, 6vw, 64px); padding-bottom: 48px; border-right: var(--line); }
+  .slogan { display: inline-block; font-size: clamp(24px, 3vw, 32px); border-bottom: 3px solid var(--accent); line-height: 1.3; transform: rotate(-2deg); }
+  h1 { font-size: clamp(44px, 6.2vw, 84px); line-height: 1.04; margin: 22px 0 24px; }
+  .btns { display: flex; gap: 14px; margin-top: 30px; flex-wrap: wrap; }
+  .hero-art { background: var(--paper-2); display: grid; place-items: center; padding: 24px; }
+  .hero-art :global(svg) { width: 100%; max-width: 440px; height: auto; }
+
+  .beliefs { display: grid; grid-template-columns: repeat(3, 1fr); }
+  .belief { padding: 32px var(--pad) 36px; border-right: var(--line); }
+  .belief:last-child { border-right: 0; }
+  .belief .label { color: var(--accent-ink); }
+  .belief h2 { font-size: clamp(26px, 2.6vw, 30px); line-height: 1.12; margin: 8px 0 4px; }
+  .belief .sign { font-size: 18px; }
+  .belief p { font-size: 15px; color: var(--ink-soft); margin: 10px 0 0; }
+
+  .entries { list-style: none; margin: 0; padding: 0; }
+  .entry { display: grid; grid-template-columns: 90px 1fr 1.3fr 170px; align-items: center; border-bottom: 1px solid var(--rule); min-height: 120px; }
+  .entry:last-child { border-bottom: 0; }
+  .entry .n { font-family: var(--f-mono); font-size: 13px; color: var(--accent-ink); align-self: stretch; display: flex; align-items: center; justify-content: center; border-right: 1px solid var(--accent); }
+  .entry .t { padding: 20px 24px; }
+  .entry .t b { font-family: var(--f-display); font-weight: 400; font-size: 26px; display: block; line-height: 1.15; margin-bottom: 10px; }
+  .entry .t a { text-decoration: none; }
+  .entry .t a b::after { content: ' →'; font-family: var(--f-mono); font-size: 16px; color: var(--accent-ink); }
+  .entry .d { font-size: 15px; color: var(--ink-soft); padding-right: 24px; margin: 0; }
+  .entry .s { text-align: center; padding: 16px; }
+
+  .join { display: grid; grid-template-columns: 1.35fr 1fr; }
+  .join-text { padding-top: 44px; padding-bottom: 48px; border-right: var(--line); }
+  .join h2 { font-size: clamp(34px, 4vw, 46px); line-height: 1.08; margin: 12px 0 6px; }
+  .join .sign { font-size: 22px; }
+  .join p { color: var(--ink-soft); max-width: 600px; }
+  .join-art { background: var(--paper-2); display: grid; place-items: center; padding: 24px; }
+  .join-art :global(svg) { width: 100%; max-width: 360px; height: auto; }
+
+  @media (max-width: 860px) {
+    .hero, .beliefs, .join { grid-template-columns: 1fr; }
+    .hero-text, .join-text { border-right: 0; border-bottom: var(--line); }
+    .hero-art :global(svg) { max-width: 300px; }
+    .join-art :global(svg) { max-width: 260px; }
+    .belief { border-right: 0; border-bottom: var(--line); }
+    .belief:last-child { border-bottom: 0; }
+    .entry { grid-template-columns: 64px 1fr; align-items: start; }
+    .entry .d { grid-column: 2; padding: 0 24px 8px; }
+    .entry .s { grid-column: 2; text-align: left; padding: 8px 24px 20px; }
+  }
+</style>

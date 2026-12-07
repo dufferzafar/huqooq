@@ -1,0 +1,27 @@
+---
+import Base from '../../layouts/Base.astro';
+import NoteList from '../../components/NoteList.astro';
+import { getNotes } from '../../data/notes';
+
+const notes = await getNotes();
+---
+<Base title="Notes" description="Essays on justice, duty and dignity from The Huqooq Project.">
+  <section class="intro band inner">
+    <span class="label">Notes</span>
+    <h1 class="display">Thinking out loud<span class="sign" lang="hi">ग़ौर</span></h1>
+    <p class="lede">
+      Before we have results, we have ideas. Notes are short essays on justice, duty and dignity. They draw on every
+      tradition and thinker that has something to teach us: scripture and philosophy, history and economics, the lives
+      of prophets, saints and reformers.
+    </p>
+  </section>
+  <section class="band">
+    <NoteList notes={notes} />
+  </section>
+</Base>
+
+<style>
+  .intro { padding-top: 48px; padding-bottom: 40px; }
+  h1 { font-size: clamp(40px, 5vw, 60px); line-height: 1.05; margin: 10px 0 14px; }
+  h1 .sign { display: block; font-size: .38em; margin-top: 8px; }
+</style>
