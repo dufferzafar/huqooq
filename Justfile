@@ -4,6 +4,12 @@ dev:
 build:
     pnpm build
 
+fmt:
+    pnpm format
+
+check:
+    pnpm check
+
 deploy: build
     cd ../huqooq-pages && if git ls-remote --exit-code --heads origin gh-pages >/dev/null; then git pull --ff-only origin gh-pages; fi
     rsync -a --delete --exclude .git dist/ ../huqooq-pages/

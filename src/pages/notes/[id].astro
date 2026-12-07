@@ -1,7 +1,7 @@
 ---
 import { render } from 'astro:content';
+import { formatDate, getNotes } from '../../data/notes';
 import Base from '../../layouts/Base.astro';
-import { getNotes, formatDate } from '../../data/notes';
 
 export async function getStaticPaths() {
   const notes = await getNotes();
@@ -11,17 +11,22 @@ export async function getStaticPaths() {
 const { note, number } = Astro.props;
 const { Content } = await render(note);
 ---
+
 <Base title={note.data.title} description={note.data.summary}>
   <article class="band">
     <header class="head inner">
       <a class="label back" href="/notes">← All notes</a>
-      <span class="label">Note {number} · {formatDate(note.data.date)}{note.data.draft && ' · Draft'}</span>
+      <span class="label"
+        >Note {number} · {formatDate(note.data.date)}{note.data.draft && ' · Draft'}</span
+      >
       <h1 class="display">{note.data.title}</h1>
       <p class="lede">{note.data.summary}</p>
       {note.data.sources.length > 0 && (
-        <div class="sources" aria-label="Draws on">
-          {note.data.sources.map((s) => <span class="tag">{s}</span>)}
-        </div>
+        <section class="sources" aria-label="Draws on">
+          {note.data.sources.map((s) => (
+            <span class="tag">{s}</span>
+          ))}
+        </section>
       )}
     </header>
     <div class="body inner">
@@ -31,14 +36,57 @@ const { Content } = await render(note);
 </Base>
 
 <style>
-  .head { padding-top: 40px; padding-bottom: 32px; border-bottom: var(--line); }
-  .back { display: block; margin-bottom: 28px; text-decoration: none; }
-  h1 { font-size: clamp(36px, 4.6vw, 56px); line-height: 1.1; margin: 10px 0 14px; max-width: 900px; }
-  .sources { margin-top: 18px; }
-  .body { max-width: calc(680px + 2 * var(--pad)); padding-top: 40px; padding-bottom: 64px; font-family: var(--f-serif); font-size: 19px; line-height: 1.75; }
-  .body :global(h2) { font-family: var(--f-display); font-weight: 400; font-size: 30px; line-height: 1.2; margin: 1.8em 0 .4em; }
-  .body :global(h3) { font-family: var(--f-body); font-size: 19px; margin: 1.6em 0 .3em; }
-  .body :global(blockquote) { margin: 1.6em 0; padding-left: 20px; border-left: 3px solid var(--accent); font-style: italic; }
-  .body :global(hr) { border: 0; border-top: 1px solid var(--rule); margin: 2.4em 0; }
-  .body :global(a) { color: var(--accent-ink); }
+.head {
+  padding-top: 40px;
+  padding-bottom: 32px;
+  border-bottom: var(--line);
+}
+.back {
+  display: block;
+  margin-bottom: 28px;
+  text-decoration: none;
+}
+h1 {
+  font-size: clamp(36px, 4.6vw, 56px);
+  line-height: 1.1;
+  margin: 10px 0 14px;
+  max-width: 900px;
+}
+.sources {
+  margin-top: 18px;
+}
+.body {
+  max-width: calc(680px + 2 * var(--pad));
+  padding-top: 40px;
+  padding-bottom: 64px;
+  font-family: var(--f-serif);
+  font-size: 19px;
+  line-height: 1.75;
+}
+.body :global(h2) {
+  font-family: var(--f-display);
+  font-weight: 400;
+  font-size: 30px;
+  line-height: 1.2;
+  margin: 1.8em 0 0.4em;
+}
+.body :global(h3) {
+  font-family: var(--f-body);
+  font-size: 19px;
+  margin: 1.6em 0 0.3em;
+}
+.body :global(blockquote) {
+  margin: 1.6em 0;
+  padding-left: 20px;
+  border-left: 3px solid var(--accent);
+  font-style: italic;
+}
+.body :global(hr) {
+  border: 0;
+  border-top: 1px solid var(--rule);
+  margin: 2.4em 0;
+}
+.body :global(a) {
+  color: var(--accent-ink);
+}
 </style>

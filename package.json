@@ -5,7 +5,9 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
-    "preview": "astro preview"
+    "preview": "astro preview",
+    "format": "biome format --write .",
+    "check": "biome check ."
   },
   "dependencies": {
     "@fontsource/ibm-plex-mono": "^5.3.0",
@@ -16,5 +18,8 @@
     "@fontsource/rozha-one": "^5.3.0",
     "@fontsource/yatra-one": "^5.3.0",
     "astro": "^7.4.14"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.10"
   }
 }

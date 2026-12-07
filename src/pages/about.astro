@@ -1,55 +1,95 @@
 ---
-import Base from '../layouts/Base.astro';
 import Koel from '../components/Koel.astro';
+import Base from '../layouts/Base.astro';
 import { site } from '../site';
 
 const wings = [
-  { pose: 'petitioning', name: 'Sahayata', hi: 'सहायता', text: 'Direct help. Scholarships first, and later help with applications, RTIs and complaints.', now: true },
-  { pose: 'investigating', name: 'Labs', hi: 'लैब्स', text: 'Research and tools. Studying the systems that exploit people, starting with predatory lending apps.', now: true },
-  { pose: 'evidence', name: 'Policy', hi: 'नीति', text: 'Reform. Turning what Sahayata sees and Labs proves into proposals for the people who make the rules.', now: false },
+  {
+    pose: 'petitioning',
+    name: 'Sahayata',
+    hi: 'सहायता',
+    text: 'Direct help. Scholarships first, and later help with applications, RTIs and complaints.',
+    now: true,
+  },
+  {
+    pose: 'investigating',
+    name: 'Labs',
+    hi: 'लैब्स',
+    text: 'Research and tools. Studying the systems that exploit people, starting with predatory lending apps.',
+    now: true,
+  },
+  {
+    pose: 'evidence',
+    name: 'Policy',
+    hi: 'नीति',
+    text: 'Reform. Turning what Sahayata sees and Labs proves into proposals for the people who make the rules.',
+    now: false,
+  },
 ] as const;
 ---
-<Base title="About" description="What The Huqooq Project is, how it works, and why it's called Huqooq.">
+
+<Base
+  title="About"
+  description="What The Huqooq Project is, how it works, and why it's called Huqooq."
+>
   <section class="intro band inner">
     <span class="label">About</span>
     <h1 class="display">Not charity. What's owed.</h1>
     <p class="lede">
-      Huqooq (<span lang="hi">हुक़ूक़</span> · <span lang="ur" class="urdu">حقوق</span>) is the plural of{' '}
-      <i>haq</i>: a right, an entitlement, what is rightfully someone's. Our slogan,{' '}
-      <span class="sign" lang="hi">तेरा हक़ तू ही रख</span>, means "what's yours should stay yours". People shouldn't have to plead for what already belongs to them, and
-      their ability to claim it shouldn't depend on money, education or who they know.
+      Huqooq (<span lang="hi">हुक़ूक़</span> · <span lang="ur" class="urdu">حقوق</span>)
+      <!-- an arabic word meaning... -->
+      is the plural of{' '} <i>haq</i>: a right, an entitlement, what is rightfully someone's. Our
+      slogan,{' '}
+      <span class="sign" lang="hi">तेरा हक़ तू ही रख</span>, means "what's yours should stay yours".
+      People shouldn't have to plead for what already belongs to them, and their ability to claim it
+      shouldn't depend on money, education or who they know.
     </p>
   </section>
 
   <section class="band">
-    <div class="block-head"><h2>Part of GSMF<span class="sign" lang="hi">परिवार</span></h2></div>
+    <div class="block-head">
+      <h2>Part of GSMF<span class="sign" lang="hi">परिवार</span></h2>
+    </div>
     <div class="prose inner">
       <p>
-        The Huqooq Project is an initiative of the <a href={site.gsmf.url}>{site.gsmf.name}</a> (GSMF), named after
-        General Shah Nawaz Khan of the Indian National Army. GSMF's charitable objects already include education,
-        scholarships, healthcare, human rights and research; Huqooq is how we're putting them to work.
+        The Huqooq Project is an initiative of the
+        <a href={site.gsmf.url}>{site.gsmf.name}</a> (GSMF), named after
+        <a href="https://en.wikipedia.org/wiki/Shah_Nawaz_Khan_(general)"
+          >General Shah Nawaz Khan</a
+        >
+        of the Indian National Army.
       </p>
     </div>
   </section>
 
   <section class="band">
-    <div class="block-head"><h2>How we work<span class="sign" lang="hi">तरीक़ा</span></h2></div>
+    <div class="block-head">
+      <h2>How we work<span class="sign" lang="hi">तरीक़ा</span></h2>
+    </div>
     <div class="wings">
       {wings.map((w) => (
         <div class="wing">
-          <div class="art"><Koel pose={w.pose} /></div>
-          <h3 class="display">{w.name}<span class="sign" lang="hi">{w.hi}</span></h3>
+          <div class="art">
+            <Koel pose={w.pose} />
+          </div>
+          <h3 class="display">
+            {w.name}
+            <span class="sign" lang="hi">
+              {w.hi}
+            </span>
+          </h3>
           <p>{w.text}</p>
           {!w.now && <span class="tag">Later</span>}
         </div>
       ))}
     </div>
     <p class="loop inner">
-      The three feed each other: individual cases reveal patterns, research shows why they happen, and reform stops them
-      happening to the next person.
+      The three feed each other: individual cases reveal patterns, research shows why they happen,
+      and reform stops them happening to the next person.
     </p>
   </section>
 
+  <!--
   <section class="band">
     <div class="block-head"><h2>What we hold ourselves to<span class="sign" lang="hi">उसूल</span></h2></div>
     <ul class="rules inner">
@@ -59,13 +99,17 @@ const wings = [
       <li><b>Evidence over good intentions.</b> We measure whether people actually got what they were owed, not how much we spent.</li>
     </ul>
   </section>
+-->
 
   <section class="band">
-    <div class="block-head"><h2>Why a koel<span class="sign" lang="hi">कोयल</span></h2></div>
+    <div class="block-head">
+      <h2>The koel<span class="sign" lang="hi">कोयल</span></h2>
+    </div>
     <div class="koel inner">
       <p>
-        You hear a koel long before you see it, and it doesn't stop calling until it's heard. In our logo it sits on the
-        top line of <span lang="hi">हू</span>, the first letter of <span lang="hi">हुक़ूक़</span>, and calls out.
+        You hear a koel long before you see it, and it doesn't stop calling until it's heard. It
+        sits on the top line of <span lang="hi">हू</span>, the first letter of
+        <span lang="hi">हुक़ूक़</span>, and calls out.
       </p>
       <svg class="mark" viewBox="8 14 192 322" aria-hidden="true"><use href="#mark" /></svg>
     </div>
@@ -73,31 +117,117 @@ const wings = [
 </Base>
 
 <style>
-  .intro { padding-top: 48px; padding-bottom: 40px; }
-  h1 { font-size: clamp(40px, 5vw, 64px); line-height: 1.05; margin: 10px 0 16px; }
-  .intro .sign { font-size: 1.1em; }
-  .urdu { font-family: var(--f-urdu); font-size: .9em; }
-  .prose { max-width: calc(760px + 2 * var(--pad)); padding-top: 24px; padding-bottom: 32px; }
-  .wings { display: grid; grid-template-columns: repeat(3, 1fr); border-bottom: 1px solid var(--rule); }
-  .wing { border-right: var(--line); padding-bottom: 26px; }
-  .wing:last-child { border-right: 0; }
-  .wing .art { background: var(--paper-2); border-bottom: var(--line); padding: 12px 24px; }
-  .wing .art :global(svg) { width: 100%; height: auto; display: block; }
-  .wing h3 { font-size: 30px; font-weight: 400; margin: 18px var(--pad) 0; line-height: 1.1; }
-  .wing h3 .sign { font-size: 16px; margin-left: 8px; }
-  .wing p { margin: 10px var(--pad) 12px; font-size: 15px; color: var(--ink-soft); }
-  .wing .tag { margin-left: var(--pad); }
-  .loop { padding-top: 20px; padding-bottom: 28px; margin: 0; max-width: calc(760px + 2 * var(--pad)); color: var(--ink-soft); }
-  .rules { list-style: none; margin: 0; padding-top: 8px; padding-bottom: 20px; }
-  .rules li { padding: 16px 0; border-bottom: 1px solid var(--rule); max-width: 860px; }
-  .rules li:last-child { border-bottom: 0; }
-  .koel { display: grid; grid-template-columns: 1fr 140px; gap: 32px; align-items: center; padding-top: 24px; padding-bottom: 32px; max-width: calc(860px + 2 * var(--pad)); }
-  .koel p { margin: 0; }
-  .mark { width: 120px; height: auto; }
-  @media (max-width: 860px) {
-    .wings { grid-template-columns: 1fr; }
-    .wing { border-right: 0; border-bottom: var(--line); }
-    .koel { grid-template-columns: 1fr 90px; }
-    .mark { width: 80px; }
+.intro {
+  padding-top: 48px;
+  padding-bottom: 40px;
+}
+h1 {
+  font-size: clamp(40px, 5vw, 64px);
+  line-height: 1.05;
+  margin: 10px 0 16px;
+}
+.intro .sign {
+  font-size: 1.1em;
+}
+.urdu {
+  font-family: var(--f-urdu);
+  font-size: 0.9em;
+}
+.prose {
+  max-width: calc(760px + 2 * var(--pad));
+  padding-top: 24px;
+  padding-bottom: 32px;
+}
+.wings {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-bottom: 1px solid var(--rule);
+}
+.wing {
+  border-right: var(--line);
+  padding-bottom: 26px;
+}
+.wing:last-child {
+  border-right: 0;
+}
+.wing .art {
+  background: var(--paper-2);
+  border-bottom: var(--line);
+  padding: 12px 24px;
+}
+.wing .art :global(svg) {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.wing h3 {
+  font-size: 30px;
+  font-weight: 400;
+  margin: 18px var(--pad) 0;
+  line-height: 1.1;
+}
+.wing h3 .sign {
+  font-size: 16px;
+  margin-left: 8px;
+}
+.wing p {
+  margin: 10px var(--pad) 12px;
+  font-size: 15px;
+  color: var(--ink-soft);
+}
+.wing .tag {
+  margin-left: var(--pad);
+}
+.loop {
+  padding-top: 20px;
+  padding-bottom: 28px;
+  margin: 0;
+  max-width: calc(760px + 2 * var(--pad));
+  color: var(--ink-soft);
+}
+.rules {
+  list-style: none;
+  margin: 0;
+  padding-top: 8px;
+  padding-bottom: 20px;
+}
+.rules li {
+  padding: 16px 0;
+  border-bottom: 1px solid var(--rule);
+  max-width: 860px;
+}
+.rules li:last-child {
+  border-bottom: 0;
+}
+.koel {
+  display: grid;
+  grid-template-columns: 1fr 140px;
+  gap: 32px;
+  align-items: center;
+  padding-top: 24px;
+  padding-bottom: 32px;
+  max-width: calc(860px + 2 * var(--pad));
+}
+.koel p {
+  margin: 0;
+}
+.mark {
+  width: 120px;
+  height: auto;
+}
+@media (max-width: 860px) {
+  .wings {
+    grid-template-columns: 1fr;
   }
+  .wing {
+    border-right: 0;
+    border-bottom: var(--line);
+  }
+  .koel {
+    grid-template-columns: 1fr 90px;
+  }
+  .mark {
+    width: 80px;
+  }
+}
 </style>

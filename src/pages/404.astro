@@ -1,7 +1,8 @@
 ---
-import Base from '../layouts/Base.astro';
 import Koel from '../components/Koel.astro';
+import Base from '../layouts/Base.astro';
 ---
+
 <Base title="Page not found">
   <section class="lost band inner">
     <div>
@@ -14,8 +15,27 @@ import Koel from '../components/Koel.astro';
 </Base>
 
 <style>
-  .lost { display: grid; grid-template-columns: 1.3fr 1fr; gap: 32px; align-items: center; padding-top: 56px; padding-bottom: 56px; }
-  h1 { font-size: clamp(40px, 5vw, 60px); margin: 10px 0 12px; line-height: 1.05; }
-  .lost :global(svg) { width: 100%; max-width: 320px; height: auto; }
-  @media (max-width: 760px) { .lost { grid-template-columns: 1fr; } }
+.lost {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 32px;
+  align-items: center;
+  padding-top: 56px;
+  padding-bottom: 56px;
+}
+h1 {
+  font-size: clamp(40px, 5vw, 60px);
+  margin: 10px 0 12px;
+  line-height: 1.05;
+}
+.lost :global(svg) {
+  width: 100%;
+  max-width: 320px;
+  height: auto;
+}
+@media (max-width: 760px) {
+  .lost {
+    grid-template-columns: 1fr;
+  }
+}
 </style>

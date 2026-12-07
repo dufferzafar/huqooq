@@ -18,6 +18,7 @@ const labels: Record<Pose, string> = {
   evidence: 'A koel perched on the tallest bar of a chart',
 };
 ---
+
 <svg class={className} viewBox="0 0 260 200" role="img" aria-label={labels[pose]}>
   {pose === 'calling' && (
     <>
@@ -45,7 +46,9 @@ const labels: Record<Pose, string> = {
         <use href="#koel" width="200" height="200" />
         <use href="#beak-shut" width="200" height="200" />
       </g>
-      <g transform="translate(186,44) rotate(14)"><use href="#letter" width="56" height="40" /></g>
+      <g transform="translate(186,44) rotate(14)">
+        <use href="#letter" width="56" height="40" />
+      </g>
     </>
   )}
   {pose === 'investigating' && (

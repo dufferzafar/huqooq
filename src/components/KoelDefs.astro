@@ -2,64 +2,78 @@
 // SVG symbols shared across the site. Rendered once per page by the base layout.
 // Koel: male Asian koel, faces right, 200×200 box, feet at y=160 around x=106.
 ---
-<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+
+<svg width="0" height="0" style="position: absolute;" aria-hidden="true" focusable="false">
   <defs>
     <symbol id="koel" viewBox="0 0 200 200">
-      <path class="k-ink" d="M62 128 L14 178 Q20 186 30 182 L78 140 Z"/>
-      <path class="k-hi" d="M58 132 L22 182" stroke-width="1.4" opacity=".35"/>
-      <path class="k-ink" d="M50 118 Q52 82 92 74 Q118 68 130 62 Q132 46 148 42 Q166 40 170 58 Q172 70 162 80 Q150 104 128 122 Q100 146 64 140 Q48 136 50 118 Z"/>
-      <path class="k-hi" d="M72 104 Q98 88 128 92 Q116 112 88 124 Q72 128 66 120 Z" stroke-width="1.6" opacity=".45"/>
-      <path class="k-hi" d="M80 112 Q100 104 118 104" stroke-width="1.2" opacity=".3"/>
-      <circle class="k-eye" cx="154" cy="56" r="5.2"/>
-      <circle class="k-pupil" cx="154.6" cy="56" r="2"/>
-      <path class="k-leg" d="M100 140 L96 160 M112 136 L112 160"/>
+      <path class="k-ink" d="M62 128 L14 178 Q20 186 30 182 L78 140 Z" />
+      <path class="k-hi" d="M58 132 L22 182" stroke-width="1.4" opacity=".35" />
+      <path
+        class="k-ink"
+        d="M50 118 Q52 82 92 74 Q118 68 130 62 Q132 46 148 42 Q166 40 170 58 Q172 70 162 80 Q150 104 128 122 Q100 146 64 140 Q48 136 50 118 Z"
+      />
+      <path
+        class="k-hi"
+        d="M72 104 Q98 88 128 92 Q116 112 88 124 Q72 128 66 120 Z"
+        stroke-width="1.6"
+        opacity=".45"
+      />
+      <path class="k-hi" d="M80 112 Q100 104 118 104" stroke-width="1.2" opacity=".3" />
+      <circle class="k-eye" cx="154" cy="56" r="5.2" />
+      <circle class="k-pupil" cx="154.6" cy="56" r="2" />
+      <path class="k-leg" d="M100 140 L96 160 M112 136 L112 160" />
     </symbol>
     <!-- Solid silhouette, stroked in paper colour behind the koel to separate it from what it stands on -->
     <symbol id="koel-knockout" viewBox="0 0 200 200">
       <g class="k-knock">
-        <path d="M62 128 L14 178 Q20 186 30 182 L78 140 Z"/>
-        <path d="M50 118 Q52 82 92 74 Q118 68 130 62 Q132 46 148 42 Q166 40 170 58 Q172 70 162 80 Q150 104 128 122 Q100 146 64 140 Q48 136 50 118 Z"/>
-        <path d="M166 54 L194 44 L168 62 Z M167 64 L190 72 L165 70 Z"/>
-        <path d="M100 140 L96 160 M112 136 L112 160"/>
+        <path d="M62 128 L14 178 Q20 186 30 182 L78 140 Z" />
+        <path
+          d="M50 118 Q52 82 92 74 Q118 68 130 62 Q132 46 148 42 Q166 40 170 58 Q172 70 162 80 Q150 104 128 122 Q100 146 64 140 Q48 136 50 118 Z"
+        />
+        <path d="M166 54 L194 44 L168 62 Z M167 64 L190 72 L165 70 Z" />
+        <path d="M100 140 L96 160 M112 136 L112 160" />
       </g>
     </symbol>
     <symbol id="beak-open" viewBox="0 0 200 200">
-      <path class="k-beak" d="M166 54 L194 44 L168 62 Z"/>
-      <path class="k-beak" d="M167 64 L190 72 L165 70 Z"/>
+      <path class="k-beak" d="M166 54 L194 44 L168 62 Z" />
+      <path class="k-beak" d="M167 64 L190 72 L165 70 Z" />
     </symbol>
     <symbol id="beak-shut" viewBox="0 0 200 200">
-      <path class="k-beak" d="M166 54 L192 60 L166 68 Z"/>
+      <path class="k-beak" d="M166 54 L192 60 L166 68 Z" />
     </symbol>
     <symbol id="call" viewBox="0 0 260 200">
-      <path class="k-call" d="M198 40 Q206 58 198 76"/>
-      <path class="k-call" d="M210 30 Q222 58 210 86"/>
-      <path class="k-call" d="M222 20 Q238 58 222 96"/>
+      <path class="k-call" d="M198 40 Q206 58 198 76" />
+      <path class="k-call" d="M210 30 Q222 58 210 86" />
+      <path class="k-call" d="M222 20 Q238 58 222 96" />
     </symbol>
     <symbol id="letter" viewBox="0 0 56 40">
-      <rect class="s-paper" x="1.5" y="1.5" width="53" height="37"/>
-      <path class="s-line" d="M8 11 H46 M8 19 H40 M8 27 H30" stroke-width="2"/>
-      <circle class="s-accline" cx="44" cy="30" r="6" stroke-width="2.5"/>
+      <rect class="s-paper" x="1.5" y="1.5" width="53" height="37" />
+      <path class="s-line" d="M8 11 H46 M8 19 H40 M8 27 H30" stroke-width="2" />
+      <circle class="s-accline" cx="44" cy="30" r="6" stroke-width="2.5" />
     </symbol>
     <!-- Three books; top surface at y=148 -->
     <symbol id="books" viewBox="0 0 260 200">
-      <rect class="s-ink" x="56" y="182" width="160" height="18"/>
-      <rect class="s-acc" x="66" y="164" width="140" height="18"/>
-      <path class="s-line" d="M78 170 H194" stroke-width="1.5" opacity=".5"/>
-      <rect class="s-paper" x="80" y="148.5" width="114" height="15"/>
-      <path class="s-line" d="M92 148 V164" stroke-width="2"/>
+      <rect class="s-ink" x="56" y="182" width="160" height="18" />
+      <rect class="s-acc" x="66" y="164" width="140" height="18" />
+      <path class="s-line" d="M78 170 H194" stroke-width="1.5" opacity=".5" />
+      <rect class="s-paper" x="80" y="148.5" width="114" height="15" />
+      <path class="s-line" d="M92 148 V164" stroke-width="2" />
     </symbol>
     <!-- हू in Yatra One, outlined. Shirorekha spans x 17–131, top at y=116. -->
     <symbol id="hu" viewBox="0 0 230 340">
-      <path class="k-ink" d="M137.6 312 134 316.2Q129.2 312.6 122.3 307.2Q115.4 301.8 111.6 298.9Q107.8 296 102.3 292Q96.8 288 93.6 286.1Q90.4 284.2 86.1 282Q81.8 279.8 78.8 279.3Q75.8 278.8 72.3 278.7Q68.8 278.6 65.8 279.9Q62.8 281.2 59.8 283.6Q54.4 287.8 53.7 293.6Q53 299.4 56.2 303.4Q59.4 307.4 64.5 309.5Q69.6 311.6 76 308.4L86 303.6L98.4 318.4Q90.4 323.2 80.1 326.6Q69.8 330 66.2 329Q59.4 327.6 37 304.2Q27.2 292.4 36.8 279Q46.4 265.6 63.4 262Q31.4 237.4 31 221.2Q30.8 210.8 50 196.2Q42 189 36.8 183.4Q33.2 178.2 34.4 170.6Q35.6 163 40.7 156.1Q45.8 149.2 51 149L87.8 146.8V135.4H17V116.2H131V135.4H110V163.8H65.8Q58 163.8 53.6 169Q49.2 174.2 50 180.9Q50.8 187.6 56.8 191.4Q77.8 177.8 87.2 178.2Q94.4 178.4 109.3 193.2Q124.2 208 124.4 212.4Q124.8 221.8 117 230.3Q109.2 238.8 102 241.6L87.4 226.6Q97 222.4 102.4 214.6Q107.8 206.8 102.6 200.4Q99.8 197.6 94.4 197.7Q89 197.8 82.2 201.2Q75.4 204.6 69.4 209.1Q63.4 213.6 59.4 219.5Q55.4 225.4 55.6 230.6Q56.2 245.2 82.6 265Q85 266.6 93.4 272.6L93.6 272.8Q113.2 287.8 137.6 312Z"/>
+      <path
+        class="k-ink"
+        d="M137.6 312 134 316.2Q129.2 312.6 122.3 307.2Q115.4 301.8 111.6 298.9Q107.8 296 102.3 292Q96.8 288 93.6 286.1Q90.4 284.2 86.1 282Q81.8 279.8 78.8 279.3Q75.8 278.8 72.3 278.7Q68.8 278.6 65.8 279.9Q62.8 281.2 59.8 283.6Q54.4 287.8 53.7 293.6Q53 299.4 56.2 303.4Q59.4 307.4 64.5 309.5Q69.6 311.6 76 308.4L86 303.6L98.4 318.4Q90.4 323.2 80.1 326.6Q69.8 330 66.2 329Q59.4 327.6 37 304.2Q27.2 292.4 36.8 279Q46.4 265.6 63.4 262Q31.4 237.4 31 221.2Q30.8 210.8 50 196.2Q42 189 36.8 183.4Q33.2 178.2 34.4 170.6Q35.6 163 40.7 156.1Q45.8 149.2 51 149L87.8 146.8V135.4H17V116.2H131V135.4H110V163.8H65.8Q58 163.8 53.6 169Q49.2 174.2 50 180.9Q50.8 187.6 56.8 191.4Q77.8 177.8 87.2 178.2Q94.4 178.4 109.3 193.2Q124.2 208 124.4 212.4Q124.8 221.8 117 230.3Q109.2 238.8 102 241.6L87.4 226.6Q97 222.4 102.4 214.6Q107.8 206.8 102.6 200.4Q99.8 197.6 94.4 197.7Q89 197.8 82.2 201.2Q75.4 204.6 69.4 209.1Q63.4 213.6 59.4 219.5Q55.4 225.4 55.6 230.6Q56.2 245.2 82.6 265Q85 266.6 93.4 272.6L93.6 272.8Q113.2 287.8 137.6 312Z"
+      />
     </symbol>
     <!-- Logo: the koel perched on the shirorekha of हू, calling -->
     <symbol id="mark" viewBox="8 14 192 322">
-      <use href="#hu" width="230" height="340"/>
+      <use href="#hu" width="230" height="340" />
       <g transform="translate(4,-13) scale(.8)">
-        <use href="#koel-knockout" width="200" height="200"/>
-        <use href="#koel" width="200" height="200"/>
-        <use href="#beak-open" width="200" height="200"/>
-        <use href="#call" width="260" height="200"/>
+        <use href="#koel-knockout" width="200" height="200" />
+        <use href="#koel" width="200" height="200" />
+        <use href="#beak-open" width="200" height="200" />
+        <use href="#call" width="260" height="200" />
       </g>
     </symbol>
   </defs>

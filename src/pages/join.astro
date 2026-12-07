@@ -1,17 +1,36 @@
 ---
-import Base from '../layouts/Base.astro';
 import Koel from '../components/Koel.astro';
-import { site, joinMailto } from '../site';
+import Base from '../layouts/Base.astro';
+import { joinMailto, site } from '../site';
 
 const roles = [
-  { who: 'Engineers and data people', what: 'Research tools, data analysis, auditing apps that exploit their users.' },
-  { who: 'Doctors and medical students', what: 'Mentoring scholarship students, explaining patients’ rights.' },
-  { who: 'Lawyers and law students', what: 'RTI applications and appeals, reading regulations, legal grounding for our research.' },
-  { who: 'Chartered accountants', what: 'Following the money in fraud and hidden charges, keeping our own accounts transparent.' },
-  { who: 'Writers, researchers, teachers', what: 'Notes, field research, and making all of this readable.' },
-  { who: 'Anyone else', what: 'If the idea speaks to you, there is something for you to do. Tell us what you’re good at.' },
+  {
+    who: 'Engineers and data people',
+    what: 'Research tools, data analysis, auditing apps that exploit their users.',
+  },
+  {
+    who: 'Doctors and medical students',
+    what: 'Mentoring scholarship students, explaining patients’ rights.',
+  },
+  {
+    who: 'Lawyers and law students',
+    what: 'RTI applications and appeals, reading regulations, legal grounding for our research.',
+  },
+  {
+    who: 'Chartered accountants',
+    what: 'Following the money in fraud and hidden charges, keeping our own accounts transparent.',
+  },
+  {
+    who: 'Writers, researchers, teachers',
+    what: 'Notes, field research, and making all of this readable.',
+  },
+  {
+    who: 'Anyone else',
+    what: 'If the idea speaks to you, there is something for you to do. Tell us what you’re good at.',
+  },
 ];
 ---
+
 <Base title="Join" description="Huqooq is at the very beginning. Help build it from the start.">
   <section class="top band">
     <div class="text inner">
@@ -19,15 +38,18 @@ const roles = [
       <h1 class="display">Help build it from the start.</h1>
       <span class="sign" lang="hi">शुरू से साथ चलिए</span>
       <p class="lede">
-        Huqooq is at the very beginning, and the people who join first will shape what it becomes. We're not asking for
-        money. We're asking for some of the skill you've spent years learning, a few hours at a time.
+        Huqooq is at the very beginning, and the people who join first will shape what it becomes.
+        We're not asking for money. We're asking for some of the skill you've spent years learning,
+        a few hours at a time.
       </p>
     </div>
     <div class="art"><Koel pose="petitioning" /></div>
   </section>
 
   <section class="band">
-    <div class="block-head"><h2>Who we're looking for<span class="sign" lang="hi">कौन</span></h2></div>
+    <div class="block-head">
+      <h2>Who we're looking for<span class="sign" lang="hi">कौन</span></h2>
+    </div>
     <ol class="roles">
       {roles.map((r, i) => (
         <li>
@@ -42,35 +64,109 @@ const roles = [
   <section class="how band inner">
     <h2 class="display">How to join</h2>
     <p>
-      Write to us at <a href={`mailto:${site.email}`}>{site.email}</a> with your name, what you do, and why Huqooq, in a
-      line. We read everything and reply personally.
+      Write to us at <a href={`mailto:${site.email}`}>{site.email}</a> with your name, what you do,
+      and why Huqooq, in a line. We read everything and reply personally.
     </p>
     <a class="btn" href={joinMailto}>Write to us</a>
   </section>
 </Base>
 
 <style>
-  .top { display: grid; grid-template-columns: 1.35fr 1fr; }
-  .text { padding-top: 48px; padding-bottom: 48px; border-right: var(--line); }
-  h1 { font-size: clamp(40px, 5vw, 60px); line-height: 1.05; margin: 10px 0 8px; }
-  .text .sign { font-size: 22px; }
-  .art { background: var(--paper-2); display: grid; place-items: center; padding: 24px; }
-  .art :global(svg) { width: 100%; max-width: 360px; height: auto; }
-  .roles { list-style: none; margin: 0; padding: 0; }
-  .roles li { display: grid; grid-template-columns: 64px 1fr 1.6fr; align-items: center; min-height: 64px; border-bottom: 1px solid var(--rule); }
-  .roles li:last-child { border-bottom: 0; }
-  .roles .n { font-family: var(--f-mono); font-size: 12px; color: var(--accent-ink); text-align: center; border-right: 1px solid var(--accent); align-self: stretch; display: flex; align-items: center; justify-content: center; }
-  .roles b { padding: 14px 20px; }
-  .roles p { margin: 0; padding: 14px 20px 14px 0; font-size: 15px; color: var(--ink-soft); }
-  .how { padding-top: 40px; padding-bottom: 48px; }
-  .how h2 { font-size: 36px; margin: 0 0 10px; }
-  .how p { max-width: 640px; margin: 0 0 22px; }
-  @media (max-width: 860px) {
-    .top { grid-template-columns: 1fr; }
-    .text { border-right: 0; border-bottom: var(--line); }
-    .art :global(svg) { max-width: 260px; }
-    .roles li { grid-template-columns: 52px 1fr; }
-    .roles b { padding-bottom: 0; }
-    .roles p { grid-column: 2; padding: 4px 20px 14px; }
+.top {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+}
+.text {
+  padding-top: 48px;
+  padding-bottom: 48px;
+  border-right: var(--line);
+}
+h1 {
+  font-size: clamp(40px, 5vw, 60px);
+  line-height: 1.05;
+  margin: 10px 0 8px;
+}
+.text .sign {
+  font-size: 22px;
+}
+.art {
+  background: var(--paper-2);
+  display: grid;
+  place-items: center;
+  padding: 24px;
+}
+.art :global(svg) {
+  width: 100%;
+  max-width: 360px;
+  height: auto;
+}
+.roles {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.roles li {
+  display: grid;
+  grid-template-columns: 64px 1fr 1.6fr;
+  align-items: center;
+  min-height: 64px;
+  border-bottom: 1px solid var(--rule);
+}
+.roles li:last-child {
+  border-bottom: 0;
+}
+.roles .n {
+  font-family: var(--f-mono);
+  font-size: 12px;
+  color: var(--accent-ink);
+  text-align: center;
+  border-right: 1px solid var(--accent);
+  align-self: stretch;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.roles b {
+  padding: 14px 20px;
+}
+.roles p {
+  margin: 0;
+  padding: 14px 20px 14px 0;
+  font-size: 15px;
+  color: var(--ink-soft);
+}
+.how {
+  padding-top: 40px;
+  padding-bottom: 48px;
+}
+.how h2 {
+  font-size: 36px;
+  margin: 0 0 10px;
+}
+.how p {
+  max-width: 640px;
+  margin: 0 0 22px;
+}
+@media (max-width: 860px) {
+  .top {
+    grid-template-columns: 1fr;
   }
+  .text {
+    border-right: 0;
+    border-bottom: var(--line);
+  }
+  .art :global(svg) {
+    max-width: 260px;
+  }
+  .roles li {
+    grid-template-columns: 52px 1fr;
+  }
+  .roles b {
+    padding-bottom: 0;
+  }
+  .roles p {
+    grid-column: 2;
+    padding: 4px 20px 14px;
+  }
+}
 </style>
