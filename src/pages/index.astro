@@ -5,7 +5,7 @@ import Stamp from '../components/Stamp.astro';
 import { getNotes } from '../data/notes';
 import { work } from '../data/work';
 import Base from '../layouts/Base.astro';
-import { joinMailto } from '../site';
+import { joinMailto, site } from '../site';
 
 const notes = (await getNotes()).slice(0, 3);
 
@@ -37,10 +37,11 @@ const beliefs = [
         for.
       </h1>
       <p class="lede">
-        The Huqooq Project is a new initiative of the General Shah Nawaz Memorial Foundation. We
-        help people claim what they're owed: we support students, study the systems that exploit
-        people, and publish everything we learn. We're just getting started, and looking for people
-        to build it with us.
+        The Huqooq Project is an initiative of the{' '}
+        <a href={site.gsmf.url}>General Shah Nawaz Memorial Foundation</a>.
+        We help people claim what they're owed: we support students, study the systems that exploit
+        people, and publish everything we learn.
+        We're just getting started, and looking for people to build it with us.
       </p>
       <div class="btns">
         <a class="btn" href="/join">Build it with us</a>

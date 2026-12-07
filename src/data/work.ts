@@ -11,14 +11,14 @@ export interface WorkEntry {
 // Shown on the homepage as numbered ledger entries, in this order.
 export const work: WorkEntry[] = [
   {
-    title: 'Sumbul Memorial Scholarship',
+    title: 'Scholarship',
     wing: 'Sahayata',
     summary:
-      'Covering tuition, hostel and the hidden costs of medical education for students at government colleges, in memory of Sumbul.',
+      'Covering tuition, hostel and hidden costs of students at government colleges.',
     status: 'preparing',
   },
   {
-    title: 'Digital lending research',
+    title: 'Lending research',
     wing: 'Labs',
     summary:
       'Studying how predatory loan apps trap and harass borrowers: dark patterns, data harvesting and abusive recovery.',
